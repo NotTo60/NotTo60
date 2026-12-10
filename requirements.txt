@@ -1,6 +1,8 @@
-openai>=1.0.0
-requests>=2.25.0
-PyGithub>=1.55
-cryptography
-tenacity>=8.0.0
-python-dotenv 
+# Pinned to releases that import on Python 3.12.
+# openai 3.x still provides OpenAI, chat.completions.create, models.list, and RateLimitError.
+openai==3.66.0
+requests==2.34.2
+PyGithub==2.11.0
+cryptography==51.0.1
+tenacity==9.2.1
+python-dotenv==1.2.4

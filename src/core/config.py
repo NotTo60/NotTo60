@@ -17,11 +17,15 @@ REQUIRED_ENV_VARS = [
 ]
 
 def validate_config():
+    """Check the full env set. Not called at import.
+
+    The daily workflow injects each secret only into the steps that use it,
+    so importing this module must succeed when some of these are unset.
+    Callers that need a value check it at the point of use.
+    """
     missing = [name for name, value in REQUIRED_ENV_VARS if not value]
     if missing:
         raise RuntimeError(f"Missing required environment variables: {', '.join(missing)}")
-
-validate_config()
 
 # Daily "Did You Know?" Fact Sources
 DAILY_FACT_SOURCES = {
@@ -79,9 +83,12 @@ TEMPERATURE = 0.8
 # Auto-detect latest model
 def get_latest_model():
     """Get the latest available GPT model"""
+    api_key = os.getenv('OPENAI_API_KEY')
+    if not api_key:
+        return "gpt-4o-mini"
     try:
         from openai import OpenAI
-        client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+        client = OpenAI(api_key=api_key, max_retries=0, timeout=10)
         models = client.models.list()
         
         # Priority order for latest models
@@ -99,7 +106,7 @@ def get_latest_model():
                 return model
         
         return "gpt-4o-mini"  # Default fallback
-    except:
+    except Exception:
         return "gpt-4o-mini"  # Fallback if API call fails
 
 MODEL = get_latest_model()

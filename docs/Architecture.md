@@ -140,7 +140,7 @@ daily_facts (
 ## 🚀 Deployment
 
 ### **Requirements**
-- Python 3.9+
+- Python 3.12 (CI; pinned dependencies require 3.10+)
 - SQLite3
 - GitHub repository with Actions enabled
 - OpenAI API key (for trivia generation)

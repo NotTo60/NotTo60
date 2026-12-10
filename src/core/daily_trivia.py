@@ -22,7 +22,52 @@ from typing import Dict
 import logging
 logging.basicConfig(level=logging.INFO, format='[%(levelname)s] %(message)s')
 
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception
+
+# Quota and hard rate limits do not recover inside one job. Retrying them
+# turned nightly 429s into a failed trivia step and skipped the README update.
+_OPENAI_RATE_LIMIT_MARKERS = (
+    "rate limit",
+    "rate_limit",
+    "ratelimiterror",
+    "insufficient_quota",
+    "exceeded your current quota",
+)
+
+
+def _is_openai_rate_limit_or_quota(exc):
+    """True for OpenAI 429s, quota errors, and tenacity RetryErrors wrapping them."""
+    seen = set()
+    stack = [exc]
+    while stack:
+        current = stack.pop()
+        if current is None or id(current) in seen:
+            continue
+        seen.add(id(current))
+        if not isinstance(current, BaseException):
+            continue
+        if type(current).__name__ == "RateLimitError":
+            return True
+        if getattr(current, "status_code", None) == 429:
+            return True
+        text = str(current).lower()
+        if any(marker in text for marker in _OPENAI_RATE_LIMIT_MARKERS):
+            return True
+        last = getattr(current, "last_attempt", None)
+        if last is not None:
+            try:
+                inner = last.exception()
+            except Exception:
+                inner = None
+            if isinstance(inner, BaseException):
+                stack.append(inner)
+        stack.append(current.__cause__)
+        stack.append(current.__context__)
+    return False
+
+
+def _retry_openai_call(exc):
+    return isinstance(exc, Exception) and not _is_openai_rate_limit_or_quota(exc)
 
 def get_utc_today():
     return datetime.now(timezone.utc).strftime(DATE_FORMAT)
@@ -34,23 +79,30 @@ def setup_openai():
     """Initialize OpenAI client"""
     if not OPENAI_API_KEY:
         raise ValueError("OPENAI_API_KEY environment variable is required")
-    return OpenAI(api_key=OPENAI_API_KEY)
+    # The SDK retries 429s itself. Disable that so a quota failure falls
+    # through to the local trivia fallback instead of burning the job.
+    return OpenAI(api_key=OPENAI_API_KEY, max_retries=0)
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=2, min=2, max=10), retry=retry_if_exception_type(Exception))
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=2, min=2, max=10),
+    retry=retry_if_exception(_retry_openai_call),
+    reraise=True,
+)
 def openai_with_retries(client, *args, **kwargs):
     try:
         resp = client.chat.completions.create(*args, **kwargs)
         # OpenAI returns errors as exceptions, but check for rate limit in response if present
         if hasattr(resp, 'status_code') and resp.status_code == 429:
-            logging.error("[daily_trivia.py] [openai_with_retries] OpenAI API rate limit hit (429). Retrying...")
+            logging.error("[daily_trivia.py] [openai_with_retries] OpenAI API rate limit hit (429).")
         return resp
     except Exception as e:
-        if 'rate limit' in str(e).lower() or '429' in str(e):
-            logging.error("[daily_trivia.py] [openai_with_retries] OpenAI API rate limit hit (429). Retrying...")
+        if _is_openai_rate_limit_or_quota(e):
+            logging.error("[daily_trivia.py] [openai_with_retries] OpenAI rate limit or quota error. Not retrying: %s", e)
         elif '5' in str(e) and 'server' in str(e).lower():
-            logging.error(f"[daily_trivia.py] [openai_with_retries] OpenAI API server error. Retrying...")
+            logging.error("[daily_trivia.py] [openai_with_retries] OpenAI API server error. Retrying: %s", e)
         else:
-            logging.error(f"[daily_trivia.py] [openai_with_retries] Exception: {e}")
+            logging.error("[daily_trivia.py] [openai_with_retries] Exception: %s", e)
         raise
 
 def generate_trivia_question():
@@ -95,7 +147,7 @@ def generate_trivia_question():
                 temperature=TEMPERATURE
             )
         except Exception as e:
-            logging.error("[daily_trivia.py] [generate_trivia_question] OpenAI API failed after retries: %s", e)
+            logging.error("[daily_trivia.py] [generate_trivia_question] OpenAI API call failed: %s", e)
             raise
         content = response.choices[0].message.content.strip()
         # Robustly extract JSON from response
@@ -116,6 +168,12 @@ def generate_trivia_question():
             raise
         return trivia_data
     except Exception as e:
+        if _is_openai_rate_limit_or_quota(e):
+            logging.warning(
+                "[daily_trivia.py] [generate_trivia_question] OpenAI rate limit or quota error; using a local trivia question so the rest of the daily update can continue: %s",
+                e,
+            )
+            return create_standalone_trivia(category)
         logging.error("[daily_trivia.py] [generate_trivia_question] Failed to generate trivia: %s", e)
         sys.exit(1)
 
@@ -375,7 +433,12 @@ def create_answer_links(trivia_data=None):
         "C": f"{base_url}/issues/new?title=Trivia+Answer+C&body={issue_body('C')}"
     }
 
-@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=2, min=2, max=10), retry=retry_if_exception_type(Exception))
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=2, min=2, max=10),
+    retry=retry_if_exception(_retry_openai_call),
+    reraise=True,
+)
 def openai_wiki_with_retries(client, *args, **kwargs):
     return client.chat.completions.create(*args, **kwargs)
 
