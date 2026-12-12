@@ -5,20 +5,20 @@
 
 ---
 
-## 💡 Did You Know? • 11.12.2026
+## 💡 Did You Know? • 12.12.2026
 
-Surprising fact: Children grow faster in the springtime.
+Fun fact: Children grow faster in the springtime.
 
 ---
 
-## 🎯 Today's Trivia • 11.12.2026
+## 🎯 Today's Trivia • 12.12.2026
 
-**Who painted the Mona Lisa?**
+**What is the highest mountain in the world?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Leonardo%20da%20Vinci%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-11)** - Leonardo da Vinci
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Vincent%20van%20Gogh%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-11)** - Vincent van Gogh
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Pablo%20Picasso%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-11)** - Pablo Picasso
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Mount%20Everest%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-12)** - Mount Everest
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20K2%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-12)** - K2
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Kangchenjunga%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-12)** - Kangchenjunga
 
 📝 *Click a button above to submit your answer!*
 
