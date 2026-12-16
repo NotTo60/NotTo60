@@ -5,20 +5,20 @@
 
 ---
 
-## 💡 Did You Know? • 15.12.2026
+## 💡 Did You Know? • 16.12.2026
 
-Today's discovery: February 1865 is the only month in recorded history not to have a full moon.
+Fascinating tidbit: The very first song played on MTV was `Video Killed The Radio Star` by the Buggles.
 
 ---
 
-## 🎯 Today's Trivia • 15.12.2026
+## 🎯 Today's Trivia • 16.12.2026
 
-**Which animal has the longest lifespan?**
+**What is the largest ocean on Earth?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Greenland%20Shark%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-15)** - Greenland Shark
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Giant%20Tortoise%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-15)** - Giant Tortoise
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Bowhead%20Whale%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-15)** - Bowhead Whale
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Pacific%20Ocean%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-16)** - Pacific Ocean
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Atlantic%20Ocean%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-16)** - Atlantic Ocean
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Indian%20Ocean%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-16)** - Indian Ocean
 
 📝 *Click a button above to submit your answer!*
 
