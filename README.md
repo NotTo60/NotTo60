@@ -5,20 +5,20 @@
 
 ---
 
-## 💡 Did You Know? • 16.12.2026
+## 💡 Did You Know? • 17.12.2026
 
-Fascinating tidbit: The very first song played on MTV was `Video Killed The Radio Star` by the Buggles.
+Amazing discovery: Only one in two billion people will live to be 116 or older.
 
 ---
 
-## 🎯 Today's Trivia • 16.12.2026
+## 🎯 Today's Trivia • 17.12.2026
 
-**What is the largest ocean on Earth?**
+**Which composer became deaf later in life but continued to compose music?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Pacific%20Ocean%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-16)** - Pacific Ocean
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Atlantic%20Ocean%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-16)** - Atlantic Ocean
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Indian%20Ocean%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-16)** - Indian Ocean
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Ludwig%20van%20Beethoven%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-17)** - Ludwig van Beethoven
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Wolfgang%20Amadeus%20Mozart%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-17)** - Wolfgang Amadeus Mozart
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Johann%20Sebastian%20Bach%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-17)** - Johann Sebastian Bach
 
 📝 *Click a button above to submit your answer!*
 
