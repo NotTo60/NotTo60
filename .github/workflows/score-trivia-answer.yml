@@ -1,0 +1,78 @@
+name: Score Trivia Answer
+
+# Scores a trivia answer as soon as the player opens the issue.
+# Issue title and body are untrusted. They are passed only as environment
+# variables and read by Python. They are never interpolated into a run script.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trivia-readme-data
+  cancel-in-progress: false
+
+jobs:
+  score:
+    if: startsWith(github.event.issue.title, 'Trivia Answer')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Import database
+        env:
+          PYTHONPATH: src
+          TRIVIA_DB_PASSWORD: ${{ secrets.TRIVIA_DB_PASSWORD }}
+          TRIVIA_DB_SALT: ${{ secrets.TRIVIA_DB_SALT }}
+        run: python manage.py import-db
+
+      - name: Score the opened issue
+        id: score
+        env:
+          PYTHONPATH: src
+          TRIVIA_DB_PASSWORD: ${{ secrets.TRIVIA_DB_PASSWORD }}
+          TRIVIA_DB_SALT: ${{ secrets.TRIVIA_DB_SALT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python manage.py score-issue
+
+      - name: Update README
+        if: steps.score.outputs.changed == 'true'
+        env:
+          PYTHONPATH: src
+          TRIVIA_DB_PASSWORD: ${{ secrets.TRIVIA_DB_PASSWORD }}
+          TRIVIA_DB_SALT: ${{ secrets.TRIVIA_DB_SALT }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.event.repository.name }}
+        run: python manage.py update-readme
+
+      - name: Commit score
+        if: steps.score.outputs.changed == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -- src/data/trivia_database.db.gz README.md
+          git diff --quiet && git diff --staged --quiet || git commit -m "Score trivia answer"
+          git push origin main

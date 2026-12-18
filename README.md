@@ -3,6 +3,25 @@
 
 👋 Welcome to my GitHub! Every day, unlock a surprising fact and test your brain with a fresh trivia challenge — beat the streak, top the leaderboard! 🧠🔥
 
+<!-- featured-projects:start -->
+## 📌 Featured Projects
+
+### [HAI](https://github.com/NotTo60/HAI)
+
+Python remote connection and tunneling library.
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/NotTo60/HAI)
+[![Stars](https://img.shields.io/github/stars/NotTo60/HAI?style=flat-square)](https://github.com/NotTo60/HAI)
+
+### [Azure-Office-Domain](https://github.com/NotTo60/Azure-Office-Domain)
+
+Azure office Terraform IaC.
+
+[![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)](https://github.com/NotTo60/Azure-Office-Domain)
+[![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](https://github.com/NotTo60/Azure-Office-Domain)
+[![Stars](https://img.shields.io/github/stars/NotTo60/Azure-Office-Domain?style=flat-square)](https://github.com/NotTo60/Azure-Office-Domain)
+<!-- featured-projects:end -->
+
 ---
 
 ## 💡 Did You Know? • 18.12.2026
@@ -12,6 +31,8 @@ Incredible fact: In 1984, a Canadian farmer began renting advertising space on h
 ---
 
 ## 🎯 Today's Trivia • 18.12.2026
+
+**🎬 Entertainment** · **Medium** · **Worth:** 2 points
 
 **Who played Iron Man in the Marvel Cinematic Universe?**
 
@@ -33,7 +54,17 @@ Incredible fact: In 1984, a Canadian farmer began renting advertising space on h
 
 ---
 
+## 📅 Weekly Leaderboard
 
+Week of 14.12.2026 – 20.12.2026 (UTC)
+
+*No players have scored this week yet. Answer today's trivia to claim the first spot.*
+
+## 🔥 Active Streaks
+
+*No active streaks right now. A correct answer starts one.*
+
+---
 
 ## 🎮 How to Play
 
@@ -42,17 +73,16 @@ Incredible fact: In 1984, a Canadian farmer began renting advertising space on h
 3. **Submit your answer** via the GitHub issue that opens
 4. **Check back tomorrow** to see if you were correct and view the leaderboard!
 
-
 ## 🔥 Points & Streak System
 
-- **Correct Answer:** +1 point
+- **Correct Answer:** Easy 1 point, Medium 2 points, Hard 3 points
 - **3-Day Streak:** +1 bonus point (every 3, 6, 9, 12, ... days)
 - **6-Day Streak:** +1 bonus point (every 6, 12, 18, ... days)
-  - At 6, 12, 18, ... you get both bonuses: +1 (for 3) and +1 (for 6), for a total of 3 points!
+  - Both streak bonuses stack on the difficulty points. An Easy answer on day 6, 12, 18, ... is worth 3 points.
 - **Wrong Answer:** Streak resets to 0
 - **Miss a Day:** Streak continues (no penalty)
 - **Leaderboard:** Top 10 users with highest total points
+- **Weekly Leaderboard:** Points from correct answers since Monday 00:00 UTC
 ---
-
 
 *Questions and facts are automatically generated daily at 12:00 AM UTC!*

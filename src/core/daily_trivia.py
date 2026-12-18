@@ -16,7 +16,15 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 from core.config import *
 from core.daily_facts import get_todays_fact
 from core.database import TriviaDatabase
-from core.points_system import get_streak_emoji, format_points_display
+from core.points_system import (
+    get_streak_emoji,
+    format_points_display,
+    apply_trivia_metadata,
+    normalize_category,
+    normalize_difficulty,
+    points_for_difficulty,
+    render_weekly_and_streaks,
+)
 import difflib
 from typing import Dict
 import logging
@@ -108,8 +116,10 @@ def openai_with_retries(client, *args, **kwargs):
 def generate_trivia_question():
     """Generate a trivia question using OpenAI"""
     category = random.choice(TRIVIA_CATEGORIES)
+    category_label = normalize_category(category)
+    difficulty = random.choice(["Easy", "Medium", "Hard"])
     correct_letter = random.choice(["A", "B", "C"])
-    prompt = f"""Generate an INCREDIBLE standalone trivia question about {category}. 
+    prompt = f"""Generate an INCREDIBLE standalone trivia question about {category_label}. 
 
     Requirements:
     - Create a completely original question NOT based on any specific fact
@@ -121,6 +131,8 @@ def generate_trivia_question():
     - Keep the question and answers concise but fascinating
     - Use exciting language to make it engaging
     - DO NOT reference any specific fact or say "Based on this fact"
+    - Category must be "{category_label}"
+    - Difficulty must be "{difficulty}" (Easy, Medium, or Hard)
     
     Format your response as JSON:
     {{
@@ -131,7 +143,8 @@ def generate_trivia_question():
             "C": "Third option"
         }},
         "correct_answer": "{correct_letter}",
-        "category": "{category}",
+        "category": "{category_label}",
+        "difficulty": "{difficulty}",
         "explanation": "FASCINATING explanation of why the answer is correct"
     }}
     
@@ -166,6 +179,12 @@ def generate_trivia_question():
         except Exception as e:
             logging.error(f"[daily_trivia.py] [generate_trivia_question] Could not extract valid JSON: {e}\nRaw content: {content}")
             raise
+        trivia_data = apply_trivia_metadata(
+            trivia_data,
+            fallback_category=category,
+            fallback_difficulty=difficulty,
+        )
+        trivia_data["category_key"] = category
         return trivia_data
     except Exception as e:
         if _is_openai_rate_limit_or_quota(e):
@@ -173,11 +192,11 @@ def generate_trivia_question():
                 "[daily_trivia.py] [generate_trivia_question] OpenAI rate limit or quota error; using a local trivia question so the rest of the daily update can continue: %s",
                 e,
             )
-            return create_standalone_trivia(category)
+            return create_standalone_trivia(category, difficulty=difficulty)
         logging.error("[daily_trivia.py] [generate_trivia_question] Failed to generate trivia: %s", e)
         sys.exit(1)
 
-def create_standalone_trivia(category):
+def create_standalone_trivia(category, difficulty=None):
     """Create standalone trivia question without being based on facts"""
     category_questions = {
         "space": {
@@ -326,10 +345,51 @@ def create_standalone_trivia(category):
             "correct_answer": "A",
             "category": "mysteries",
             "explanation": "The Bermuda Triangle is famous for mysterious disappearances of ships and planes."
-        }
+        },
+        "security": {
+            "question": "What does the 'S' in HTTPS stand for?",
+            "options": {"A": "Secure", "B": "Simple", "C": "Shared"},
+            "correct_answer": "A",
+            "category": "security",
+            "explanation": "HTTPS is HyperText Transfer Protocol Secure. TLS encrypts the connection."
+        },
+        "cloud": {
+            "question": "Which Azure service stores unstructured files such as images and backups as blobs?",
+            "options": {"A": "Azure Blob Storage", "B": "Azure DNS", "C": "Azure Bastion"},
+            "correct_answer": "A",
+            "category": "cloud",
+            "explanation": "Azure Blob Storage is the object store for unstructured data."
+        },
+        "programming": {
+            "question": "What does CPU stand for?",
+            "options": {"A": "Central Processing Unit", "B": "Computer Personal Unit", "C": "Central Program Utility"},
+            "correct_answer": "A",
+            "category": "programming",
+            "explanation": "CPU stands for Central Processing Unit, the part of a computer that executes instructions."
+        },
+        "tech_history": {
+            "question": "Who is credited with writing the first published computer algorithm?",
+            "options": {"A": "Ada Lovelace", "B": "Alan Turing", "C": "Grace Hopper"},
+            "correct_answer": "A",
+            "category": "tech_history",
+            "explanation": "Ada Lovelace's notes on the Analytical Engine include what is widely recognized as the first published computer algorithm."
+        },
     }
     # Get question for category or use general as fallback
-    return category_questions.get(category, category_questions["general"])
+    chosen_key = category if category in category_questions else "general"
+    picked = category_questions[chosen_key]
+    trivia = {key: (dict(value) if isinstance(value, dict) else value) for key, value in picked.items()}
+    trivia["options"] = dict(picked["options"])
+    if not difficulty:
+        buckets = ("Easy", "Medium", "Hard")
+        difficulty = buckets[sum(ord(ch) for ch in trivia["question"]) % 3]
+    trivia = apply_trivia_metadata(
+        trivia,
+        fallback_category=chosen_key,
+        fallback_difficulty=difficulty,
+    )
+    trivia["category_key"] = chosen_key
+    return trivia
 
 def load_trivia_data():
     """Load existing trivia data from database (timestamp-only schema)"""
@@ -472,10 +532,61 @@ def get_wikipedia_link(answer_text, question_text):
     clean = str(answer_text).strip().replace(' ', '_')
     return f"https://en.wikipedia.org/wiki/{urllib.parse.quote(clean)}"
 
-def update_readme(trivia_data, leaderboard):
+def emoji_for_category(category_label):
+    key = (category_label or "").lower().replace(" ", "_")
+    return EMOJI_MAPPING.get(key, "💡")
+
+
+def render_readme_document(today, daily_fact, current_trivia, answer_links, leaderboard, yesterday_stats=""):
+    """Build the README markdown, including sections the daily job must keep."""
+    top_users = get_top_leaderboard(leaderboard)
+    category_label = normalize_category(current_trivia.get("category"))
+    difficulty = normalize_difficulty(current_trivia.get("difficulty") or "Medium")
+    base_points = current_trivia.get("base_points")
+    if isinstance(base_points, bool) or not isinstance(base_points, int) or base_points <= 0:
+        base_points = points_for_difficulty(difficulty)
+    leaderboard_rows = ""
+    for i, (username, stats) in enumerate(top_users, 1):
+        streak_emoji = get_streak_emoji(stats["current_streak"])
+        points_display = format_points_display(stats["total_points"])
+        day_joined = stats.get("first_correct_date", "-") or "-"
+        leaderboard_rows += (
+            f"| {i} | @{username} | {streak_emoji} {stats['current_streak']} | "
+            f"{points_display} | \u2705 {stats['total_correct']} | {day_joined} |\n"
+        )
+    no_participants_row = ""
+    if not top_users:
+        no_participants_row = "| - | *No participants yet* | - | - | - | - |\n"
+    return README_TEMPLATE.format(
+        today=today,
+        featured_projects=FEATURED_PROJECTS_SECTION,
+        daily_fact=daily_fact,
+        emoji=emoji_for_category(category_label),
+        category_label=category_label,
+        difficulty=difficulty,
+        question_points=format_points_display(base_points),
+        question=current_trivia["question"],
+        answer_link_a=answer_links["A"],
+        answer_link_b=answer_links["B"],
+        answer_link_c=answer_links["C"],
+        option_a=current_trivia["options"]["A"],
+        option_b=current_trivia["options"]["B"],
+        option_c=current_trivia["options"]["C"],
+        leaderboard_rows=leaderboard_rows,
+        no_participants_row=no_participants_row,
+        weekly_and_streaks=render_weekly_and_streaks(leaderboard),
+        yesterday_stats=yesterday_stats,
+        how_to_play=HOW_TO_PLAY_TEMPLATE,
+        points_system=POINTS_SYSTEM_TEMPLATE.format(max_leaderboard_entries=MAX_LEADERBOARD_ENTRIES),
+    )
+
+
+def update_readme(trivia_data, leaderboard, readme_path="README.md"):
     """
     Update the README with current trivia, daily fact, and leaderboard.
     This function always loads from the latest DB state, so all data must be saved to the DB before calling.
+    Featured projects and the weekly leaderboard are part of the template, so a daily
+    rewrite keeps them instead of dropping sections that exist only in README.md.
     """
     try:
         # Debug: print loaded data
@@ -490,14 +601,12 @@ def update_readme(trivia_data, leaderboard):
             return
         daily_fact = get_todays_fact()
         answer_links = create_answer_links(trivia_data)
-        top_users = get_top_leaderboard(leaderboard)
-        category = current_trivia.get('category', 'general')
-        emoji = EMOJI_MAPPING.get(category, "💡")
         yesterday_stats = ""
         yesterday_date = get_utc_yesterday()
         yesterday_trivia = None
         for t in reversed(trivia_data.get("history", [])):
-            if t.get("timestamp")[:10] == yesterday_date:
+            timestamp = t.get("timestamp") or ""
+            if timestamp[:10] == yesterday_date:
                 yesterday_trivia = t
                 break
         if yesterday_trivia:
@@ -514,37 +623,14 @@ def update_readme(trivia_data, leaderboard):
                 wiki_link=wiki_link,
                 explanation=explanation
             )
-        # Leaderboard rows
-        leaderboard_rows = ""
-        for i, (username, stats) in enumerate(top_users, 1):
-            streak_emoji = get_streak_emoji(stats['current_streak'])
-            points_display = format_points_display(stats['total_points'])
-            day_joined = stats.get('first_correct_date', '-') or '-'
-            leaderboard_rows += f"| {i} | @{username} | {streak_emoji} {stats['current_streak']} | {points_display} | \u2705 {stats['total_correct']} | {day_joined} |\n"
-        no_participants_row = ""
-        if not top_users:
-            no_participants_row = "| - | *No participants yet* | - | - | - | - |\n"
-        # How to play and points system
-        how_to_play = HOW_TO_PLAY_TEMPLATE
-        points_system = POINTS_SYSTEM_TEMPLATE.format(max_leaderboard_entries=MAX_LEADERBOARD_ENTRIES)
-        # README content
-        readme_content = README_TEMPLATE.format(
+        readme_content = render_readme_document(
             today=today,
-            daily_fact=daily_fact['fact'],
-            question=current_trivia['question'],
-            answer_link_a=answer_links['A'],
-            answer_link_b=answer_links['B'],
-            answer_link_c=answer_links['C'],
-            option_a=current_trivia['options']['A'],
-            option_b=current_trivia['options']['B'],
-            option_c=current_trivia['options']['C'],
-            leaderboard_rows=leaderboard_rows,
-            no_participants_row=no_participants_row,
+            daily_fact=daily_fact["fact"],
+            current_trivia=current_trivia,
+            answer_links=answer_links,
+            leaderboard=leaderboard,
             yesterday_stats=yesterday_stats,
-            how_to_play=how_to_play,
-            points_system=points_system
         )
-        readme_path = "README.md"
         old_content = ""
         if os.path.exists(readme_path):
             with open(readme_path, "r") as f:
@@ -578,7 +664,7 @@ def generate_unique_trivia(current_trivia, max_tries=3):
         trivia = generate_trivia_question()
         if not current_trivia or trivia['question'] != current_trivia.get('question'):
             return trivia
-        tried_categories.add(trivia['category'])
+        tried_categories.add(trivia.get("category_key", trivia["category"]))
         # Remove tried category from pool for next attempt
         available = [c for c in TRIVIA_CATEGORIES if c not in tried_categories]
         if available:
