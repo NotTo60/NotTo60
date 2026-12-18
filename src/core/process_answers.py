@@ -14,7 +14,14 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
 from core.config import *
 from core.database import TriviaDatabase
-from core.points_system import calculate_points_for_streak, get_streak_bonus_info, format_points_display
+from core.points_system import (
+    calculate_points_for_streak,
+    get_streak_bonus_info,
+    format_points_display,
+    iter_date_keys,
+    normalize_difficulty,
+    points_for_difficulty,
+)
 import random
 import logging
 logging.basicConfig(level=logging.INFO, format='[%(levelname)s] %(message)s')
@@ -119,8 +126,70 @@ def parse_trivia_date_from_issue(issue):
     match = re.search(r'([0-9]{2}\.[0-9]{2}\.[0-9]{4})', body)
     if match:
         return match.group(1)
-    logging.warning(f"[process_answers.py] [parse_trivia_date_from_issue] Could not find trivia date in issue body for issue #{issue.get('number', '?')}: {body}")
+    logging.warning(
+        "[process_answers.py] [parse_trivia_date_from_issue] Could not find trivia date in issue #%s",
+        issue.get("number", "?"),
+    )
     return None
+
+
+def index_trivia_by_date(trivia_data):
+    """Map YYYY-MM-DD and DD.MM.YYYY keys to the question they belong to.
+
+    Stored questions use a timestamp, not a date column. Issue bodies carry either form.
+    """
+    indexed = {}
+    questions = []
+    current = (trivia_data or {}).get("current")
+    if current:
+        questions.append(current)
+    questions.extend((trivia_data or {}).get("history") or [])
+    for question in questions:
+        if not isinstance(question, dict):
+            continue
+        for raw in (question.get("timestamp"), question.get("date")):
+            for key in iter_date_keys(raw):
+                indexed.setdefault(key, question)
+    return indexed
+
+
+_GITHUB_LOGIN = re.compile(r"^[A-Za-z0-9-]{1,39}$")
+
+
+def read_issue_from_env(env=None):
+    """Build an issue dict from environment variables.
+
+    Title and body are untrusted. Callers must parse them as data and never
+    pass them to a shell.
+    """
+    source = os.environ if env is None else env
+    number_raw = source.get("ISSUE_NUMBER")
+    title = source.get("ISSUE_TITLE")
+    body = source.get("ISSUE_BODY") or ""
+    author = source.get("ISSUE_AUTHOR") or source.get("ISSUE_USER") or ""
+    if title is None or number_raw is None or not author:
+        raise ValueError("ISSUE_NUMBER, ISSUE_TITLE, and ISSUE_AUTHOR are required")
+    number_text = str(number_raw).strip()
+    if not re.fullmatch(r"[1-9][0-9]*", number_text):
+        raise ValueError("ISSUE_NUMBER must be a positive integer")
+    if not _GITHUB_LOGIN.fullmatch(author):
+        raise ValueError("ISSUE_AUTHOR is not a GitHub login")
+    if not isinstance(body, str):
+        body = str(body)
+    return {
+        "number": int(number_text),
+        "title": str(title),
+        "body": body,
+        "user": {"login": author},
+    }
+
+
+def _set_changed_output(changed):
+    path = os.environ.get("GITHUB_OUTPUT")
+    if not path:
+        return
+    with open(path, "a", encoding="utf-8") as handle:
+        handle.write("changed=true\n" if changed else "changed=false\n")
 
 def load_trivia_data():
     """Load current trivia data from database"""
@@ -199,7 +268,7 @@ def can_user_answer_today(leaderboard, username, current_trivia_date):
 def get_utc_today():
     return datetime.now(timezone.utc).strftime(DATE_FORMAT)
 
-def update_user_stats(leaderboard, username, is_correct, trivia_date=None):
+def update_user_stats(leaderboard, username, is_correct, trivia_date=None, difficulty=None):
     """Update user statistics in leaderboard with trivia date tracking and points system"""
     # Only add new user if correct
     if username not in leaderboard:
@@ -218,23 +287,12 @@ def update_user_stats(leaderboard, username, is_correct, trivia_date=None):
     
     user_stats = leaderboard[username]
     user_stats['total_answered'] += 1
-    user_stats['last_answered'] = datetime.now().isoformat()
+    answered_at = datetime.now().isoformat()
+    user_stats['last_answered'] = answered_at
     
     # Track which trivia date this answer is for
     if trivia_date:
         user_stats['last_trivia_date'] = trivia_date
-    
-    # Add to answer history
-    answer_record = {
-        'date': trivia_date or get_utc_today(),
-        'timestamp': datetime.now().isoformat(),
-        'correct': is_correct
-    }
-    user_stats['answer_history'].append(answer_record)
-    
-    # Keep only last 30 days of history
-    if len(user_stats['answer_history']) > 30:
-        user_stats['answer_history'] = user_stats['answer_history'][-30:]
     
     if is_correct:
         user_stats['current_streak'] += 1
@@ -244,16 +302,31 @@ def update_user_stats(leaderboard, username, is_correct, trivia_date=None):
         if not user_stats.get('first_correct_date'):
             user_stats['first_correct_date'] = get_utc_today()
         
-        # Calculate points with streak bonuses
-        points_earned = calculate_points_for_streak(user_stats['current_streak'])
+        # Difficulty sets the base; streak bonuses still stack. Omitting
+        # difficulty keeps the historical 1-point base for older questions.
+        points_earned = calculate_points_for_streak(user_stats['current_streak'], difficulty)
         user_stats['total_points'] += points_earned
-        
-        # Get bonus info for comment
-        bonus_info = get_streak_bonus_info(user_stats['current_streak'])
-        return points_earned, bonus_info
+        bonus_info = get_streak_bonus_info(user_stats['current_streak'], difficulty)
     else:
         user_stats['current_streak'] = 0
-        return 0, None
+        points_earned = 0
+        bonus_info = None
+
+    answer_record = {
+        'date': trivia_date or get_utc_today(),
+        'timestamp': answered_at,
+        'correct': is_correct,
+        'points': points_earned,
+    }
+    if difficulty:
+        answer_record['difficulty'] = normalize_difficulty(difficulty)
+    user_stats['answer_history'].append(answer_record)
+    
+    # Keep only last 30 days of history
+    if len(user_stats['answer_history']) > 30:
+        user_stats['answer_history'] = user_stats['answer_history'][-30:]
+    
+    return points_earned, bonus_info
 
 def close_issue(issue_number, comment):
     """Close a GitHub issue with a comment"""
@@ -297,22 +370,30 @@ def mark_unplanned_issues(issues, processed_issue_numbers):
         )
         close_issue(issue_number, comment)
 
-def process_answers():
-    """Main function to process all trivia answers"""
+def _leaderboard_snapshot(leaderboard):
+    return json.dumps(leaderboard, sort_keys=True)
+
+
+def process_answers(issues=None, close_others=True):
+    """Score trivia answers and update the leaderboard.
+
+    The daily job fetches open issues and closes anything it cannot score.
+    The issue workflow passes one issue and leaves unrelated issues alone.
+    Returns True when the leaderboard data changed.
+    """
     logging.info("[process_answers.py] [process_answers] Starting trivia answer processing.")
     
     # Load data
     trivia_data = load_trivia_data()
     leaderboard = load_leaderboard()
+    before = _leaderboard_snapshot(leaderboard)
     
-    # Build a lookup for trivia by date
-    trivia_questions = trivia_data.get("history", [])
-    trivia_questions_by_date = {q.get("date"): q for q in trivia_questions}
-    if trivia_data.get("current"):
-        trivia_questions_by_date[trivia_data["current"].get("date")] = trivia_data["current"]
+    # Questions are stored by timestamp. Index both date formats used in issues.
+    trivia_questions_by_date = index_trivia_by_date(trivia_data)
 
     # Get GitHub issues
-    issues = get_github_issues()
+    if issues is None:
+        issues = get_github_issues()
     processed_count = 0
     correct_count = 0
     total_trivia_issues = 0
@@ -359,7 +440,10 @@ def process_answers():
         
         # Process answer
         is_correct = answer == correct_answer
-        points_earned, bonus_info = update_user_stats(leaderboard, username, is_correct, current_trivia_date)
+        difficulty = trivia.get("difficulty")
+        points_earned, bonus_info = update_user_stats(
+            leaderboard, username, is_correct, current_trivia_date, difficulty=difficulty
+        )
         
         if is_correct:
             correct_count += 1
@@ -370,12 +454,19 @@ def process_answers():
             streak = leaderboard[username]['current_streak']
             points_display = format_points_display(points_earned)
             
+            difficulty_line = ""
+            if difficulty:
+                label = normalize_difficulty(difficulty)
+                difficulty_line = (
+                    f"\n🎯 Difficulty: **{label}** "
+                    f"(base {points_for_difficulty(label)})\n"
+                )
             comment = f"""{correct_message} @{username}
 
 Your answer **{answer}) {trivia['options'][answer]}** is absolutely right!
 
 **Explanation:** {trivia['explanation']}
-
+{difficulty_line}
 🔥 Your current streak: **{streak}**
 ✅ Total correct answers: **{leaderboard[username]['total_correct']}**
 🏆 Points earned: **{points_display}**
@@ -393,7 +484,7 @@ Your answer **{answer}) {trivia['options'][answer]}** is absolutely right!
                 comment += f"\n🎯 **Next 3-day bonus:** {bonus_info['next_3_day_bonus']} more day(s)\n"
             if bonus_info['next_6_day_bonus'] > 0:
                 comment += f"🎯 **Next 6-day bonus:** {bonus_info['next_6_day_bonus']} more day(s)\n"
-            comment += "\nAt 6, 12, 18, ... you get both bonuses for a total of 3 points!"
+            comment += "\nAt 6, 12, 18, ... both streak bonuses stack on the difficulty points."
             comment += "\nCome back tomorrow for another AMAZING question!"
         else:
             incorrect_message = random.choice(INCORRECT_MESSAGES)
@@ -426,15 +517,38 @@ Come back tomorrow for another chance!"""
     if to_remove_zero_correct:
         logging.debug("[process_answers.py] [process_answers] Removed users with 0 correct answers: %s", to_remove_zero_correct)
 
-    # Save updated leaderboard
-    save_leaderboard(leaderboard)
+    changed = _leaderboard_snapshot(leaderboard) != before
+    # The daily job always exports, including a no-op rewrite of the encrypted file.
+    # A single-issue run exports only when the scores actually changed.
+    if close_others or changed:
+        save_leaderboard(leaderboard)
+    else:
+        logging.info("[process_answers.py] [process_answers] Leaderboard unchanged; not exporting.")
     logging.info("[process_answers.py] [process_answers] Processed trivia answer issues found: %s", total_trivia_issues)
     logging.info("[process_answers.py] [process_answers] Processed %s answers (Correct: %s)", processed_count, correct_count)
     logging.debug("[process_answers.py] [process_answers] Removed users with 0 answers: %s", to_remove)
 
-    # After processing, mark and close any remaining open issues
-    mark_unplanned_issues(issues, processed_issue_numbers)
+    # The daily job closes leftover open issues. A single-issue run must not.
+    if close_others:
+        mark_unplanned_issues(issues, processed_issue_numbers)
     logging.info("[process_answers.py] [process_answers] Finished trivia answer processing.")
+    return changed
+
+
+def score_issue_from_env():
+    """Score the issue passed in ISSUE_TITLE / ISSUE_BODY / ISSUE_NUMBER / ISSUE_AUTHOR."""
+    issue = read_issue_from_env()
+    if not issue["title"].startswith("Trivia Answer"):
+        logging.info(
+            "[process_answers.py] [score_issue_from_env] Issue #%s is not a trivia answer. Skipping.",
+            issue["number"],
+        )
+        _set_changed_output(False)
+        return False
+    changed = process_answers(issues=[issue], close_others=False)
+    _set_changed_output(bool(changed))
+    return bool(changed)
+
 
 def main():
     """Main function"""

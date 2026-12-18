@@ -174,6 +174,15 @@ def process_answers(json_out=None):
     except Exception as e:
         logging.error("[manage.py] [process_answers] Error processing answers: %s", e)
 
+def score_issue():
+    """Score one issue from ISSUE_* environment variables. Re-raises on failure."""
+    from src.core.process_answers import score_issue_from_env
+    try:
+        score_issue_from_env()
+    except Exception as e:
+        logging.error("[manage.py] [score_issue] Error scoring issue: %s", e)
+        raise
+
 def update_readme():
     try:
         from src.core.daily_trivia import load_trivia_data, load_leaderboard, update_readme
@@ -226,6 +235,10 @@ def main():
     new_fact_parser.add_argument('--json-out', type=str, help='Path to output JSON file')
     process_answers_parser = subparsers.add_parser("process-answers", help="Process answers")
     process_answers_parser.add_argument('--json-out', type=str, help='Path to output JSON file')
+    subparsers.add_parser(
+        "score-issue",
+        help="Score one trivia answer from ISSUE_TITLE, ISSUE_BODY, ISSUE_NUMBER, and ISSUE_AUTHOR",
+    )
     subparsers.add_parser("update-readme", help="Update README")
     subparsers.add_parser("encrypt-db", help="Update and encrypt DB")
     subparsers.add_parser("print-db", help="Print trivia, fact, and leaderboard with logs")
@@ -247,6 +260,8 @@ def main():
         new_fact(json_out=getattr(args, 'json_out', None))
     elif args.command == "process-answers":
         process_answers(json_out=getattr(args, 'json_out', None))
+    elif args.command == "score-issue":
+        score_issue()
     elif args.command == "update-readme":
         update_readme()
     elif args.command == "encrypt-db":

@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Share a queue with the issue-scoring workflow so the two jobs
+# do not rewrite the encrypted database at the same time.
+concurrency:
+  group: trivia-readme-data
+  cancel-in-progress: false
+
 jobs:
   new-trivia:
     runs-on: ubuntu-latest

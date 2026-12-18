@@ -14,7 +14,14 @@ from core.config import DB_PATH, DB_COMPRESSED_PATH, DB_DIR
 import logging
 logging.basicConfig(level=logging.INFO, format='[%(levelname)s] %(message)s')
 
-CURRENT_SCHEMA_VERSION = 1
+CURRENT_SCHEMA_VERSION = 2
+
+# Added in schema 2 so category, difficulty, and base points survive a DB roundtrip.
+_TRIVIA_COLUMN_STATEMENTS = (
+    ("category", "ALTER TABLE trivia_questions ADD COLUMN category TEXT"),
+    ("difficulty", "ALTER TABLE trivia_questions ADD COLUMN difficulty TEXT"),
+    ("base_points", "ALTER TABLE trivia_questions ADD COLUMN base_points INTEGER"),
+)
 
 class TriviaDatabase:
     def __init__(self, db_path=DB_PATH):
@@ -87,17 +94,21 @@ class TriviaDatabase:
             cursor.execute("INSERT OR REPLACE INTO meta (id, schema_version) VALUES (1, ?)", (version,))
             conn.commit()
 
+    def _ensure_trivia_columns(self, cursor):
+        cursor.execute("PRAGMA table_info(trivia_questions)")
+        existing = {row[1] for row in cursor.fetchall()}
+        for column, statement in _TRIVIA_COLUMN_STATEMENTS:
+            if column not in existing:
+                cursor.execute(statement)
+
     def migrate_schema(self, old_version):
         self.ensure_meta_table()
-        # Example: future migrations
         if old_version == CURRENT_SCHEMA_VERSION:
             return  # No migration needed, don't log
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
-            # Add migration steps here for future versions
-            # if old_version < 2:
-            #     cursor.execute("ALTER TABLE ...")
-            #     ...
+            if old_version < 2:
+                self._ensure_trivia_columns(cursor)
             conn.commit()
         logging.info(f"[database.py] [migrate_schema] Migrated schema from version {old_version} to {CURRENT_SCHEMA_VERSION}")
 
@@ -140,7 +151,10 @@ class TriviaDatabase:
                         question TEXT NOT NULL,
                         options TEXT NOT NULL,
                         correct_answer TEXT NOT NULL,
-                        explanation TEXT
+                        explanation TEXT,
+                        category TEXT,
+                        difficulty TEXT,
+                        base_points INTEGER
                     )
                 ''')
                 conn.commit()
@@ -188,7 +202,10 @@ class TriviaDatabase:
                         question TEXT NOT NULL,
                         options TEXT NOT NULL,
                         correct_answer TEXT NOT NULL,
-                        explanation TEXT
+                        explanation TEXT,
+                        category TEXT,
+                        difficulty TEXT,
+                        base_points INTEGER
                     )
                 ''')
                 
@@ -343,17 +360,28 @@ class TriviaDatabase:
         """Get trivia questions data with decompressed options"""
         try:
             with sqlite3.connect(self.db_path) as conn:
+                conn.row_factory = sqlite3.Row
                 cursor = conn.cursor()
-                cursor.execute("SELECT * FROM trivia_questions ORDER BY timestamp DESC")
+                cursor.execute(
+                    """
+                    SELECT timestamp, question, options, correct_answer, explanation,
+                           category, difficulty, base_points
+                    FROM trivia_questions
+                    ORDER BY timestamp DESC
+                    """
+                )
                 rows = cursor.fetchall()
                 trivia = {}
                 for row in rows:
-                    timestamp, question, compressed_options, correct_answer, explanation = row
+                    timestamp = row["timestamp"]
                     trivia[timestamp] = {
-                        'question': question,
-                        'options': self.decompress_data(compressed_options) if hasattr(self, 'decompress_data') else {},
-                        'correct_answer': correct_answer,
-                        'explanation': explanation,
+                        'question': row["question"],
+                        'options': self.decompress_data(row["options"]) or {},
+                        'correct_answer': row["correct_answer"],
+                        'explanation': row["explanation"],
+                        'category': row["category"],
+                        'difficulty': row["difficulty"],
+                        'base_points': row["base_points"],
                         'timestamp': timestamp
                     }
                 return trivia
@@ -369,15 +397,19 @@ class TriviaDatabase:
                 for timestamp, question_data in trivia_data.items():
                     compressed_options = self.compress_data(question_data.get('options', {}))
                     cursor.execute('''
-                        INSERT OR REPLACE INTO trivia_questions 
-                        (timestamp, question, options, correct_answer, explanation)
-                        VALUES (?, ?, ?, ?, ?)
+                        INSERT OR REPLACE INTO trivia_questions
+                        (timestamp, question, options, correct_answer, explanation,
+                         category, difficulty, base_points)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     ''', (
                         timestamp,
                         question_data.get('question', ''),
                         compressed_options,
                         question_data.get('correct_answer', ''),
-                        question_data.get('explanation', '')
+                        question_data.get('explanation', ''),
+                        question_data.get('category'),
+                        question_data.get('difficulty'),
+                        question_data.get('base_points'),
                     ))
                 conn.commit()
         except Exception as e:

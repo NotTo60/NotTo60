@@ -42,8 +42,11 @@ DAILY_FACT_SOURCES = {
 }
 
 # Trivia Configuration
+# Security, Cloud, Programming, Tech History, and General sit alongside the
+# older general-knowledge topics. The generator normalizes these to display labels.
 TRIVIA_CATEGORIES = [
-    "science", "history", "geography", "literature", "sports", 
+    "security", "cloud", "programming", "tech_history", "general",
+    "science", "history", "geography", "literature", "sports",
     "entertainment", "technology", "nature", "art", "music",
     "space", "animals", "human_body", "oceans", "mountains",
     "inventions", "discoveries", "records", "extremes", "mysteries"
@@ -117,6 +120,11 @@ ISSUE_TEMPLATE = "🎯 Just click 'Submit new issue' to submit your answer! No n
 
 # Display Configuration
 EMOJI_MAPPING = {
+    "security": "🔐",
+    "cloud": "☁️",
+    "programming": "💻",
+    "tech_history": "📜",
+    "general": "💡",
     "science": "🔬",
     "history": "📚",
     "geography": "🌍",
@@ -179,12 +187,35 @@ DAILY_FACT_TEMPLATES = [
     "Little known fact: {fact}"
 ]
 
+# Pinned profile projects. The daily README rewrite always emits this block, so the
+# section survives update_readme instead of being dropped when the file is replaced.
+FEATURED_PROJECTS_SECTION = """<!-- featured-projects:start -->
+## 📌 Featured Projects
+
+### [HAI](https://github.com/NotTo60/HAI)
+
+Python remote connection and tunneling library.
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/NotTo60/HAI)
+[![Stars](https://img.shields.io/github/stars/NotTo60/HAI?style=flat-square)](https://github.com/NotTo60/HAI)
+
+### [Azure-Office-Domain](https://github.com/NotTo60/Azure-Office-Domain)
+
+Azure office Terraform IaC.
+
+[![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)](https://github.com/NotTo60/Azure-Office-Domain)
+[![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](https://github.com/NotTo60/Azure-Office-Domain)
+[![Stars](https://img.shields.io/github/stars/NotTo60/Azure-Office-Domain?style=flat-square)](https://github.com/NotTo60/Azure-Office-Domain)
+<!-- featured-projects:end -->
+"""
+
 # README Content Templates
 README_TEMPLATE = """
 # 🧠 Daily trivia. Unknown facts. One leaderboard.
 
 👋 Welcome to my GitHub! Every day, unlock a surprising fact and test your brain with a fresh trivia challenge — beat the streak, top the leaderboard! 🧠🔥
 
+{featured_projects}
 ---
 
 ## 💡 Did You Know? • {today}
@@ -194,6 +225,8 @@ README_TEMPLATE = """
 ---
 
 ## 🎯 Today's Trivia • {today}
+
+**{emoji} {category_label}** · **{difficulty}** · **Worth:** {question_points}
 
 **{question}**
 
@@ -214,10 +247,7 @@ README_TEMPLATE = """
 {no_participants_row}
 ---
 
-{yesterday_stats}
-{how_to_play}
-{points_system}
-
+{weekly_and_streaks}{yesterday_stats}{how_to_play}{points_system}
 *Questions and facts are automatically generated daily at 12:00 AM UTC!*"""
 
 YESTERDAY_STATS_TEMPLATE = """
@@ -240,13 +270,14 @@ HOW_TO_PLAY_TEMPLATE = """
 POINTS_SYSTEM_TEMPLATE = """
 ## 🔥 Points & Streak System
 
-- **Correct Answer:** +1 point
+- **Correct Answer:** Easy 1 point, Medium 2 points, Hard 3 points
 - **3-Day Streak:** +1 bonus point (every 3, 6, 9, 12, ... days)
 - **6-Day Streak:** +1 bonus point (every 6, 12, 18, ... days)
-  - At 6, 12, 18, ... you get both bonuses: +1 (for 3) and +1 (for 6), for a total of 3 points!
+  - Both streak bonuses stack on the difficulty points. An Easy answer on day 6, 12, 18, ... is worth 3 points.
 - **Wrong Answer:** Streak resets to 0
 - **Miss a Day:** Streak continues (no penalty)
 - **Leaderboard:** Top {max_leaderboard_entries} users with highest total points
+- **Weekly Leaderboard:** Points from correct answers since Monday 00:00 UTC
 ---
 """
 
