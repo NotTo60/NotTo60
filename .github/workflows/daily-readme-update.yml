@@ -42,7 +42,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python manage.py new-trivia --json-out src/data/trivia.json
       - name: Upload trivia.json artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trivia-json-artifact
           path: src/data/trivia.json
@@ -78,7 +78,7 @@ jobs:
           TRIVIA_DB_SALT: ${{ secrets.TRIVIA_DB_SALT }}
         run: python manage.py new-fact --json-out src/data/fact.json
       - name: Upload fact.json artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: fact-json-artifact
           path: src/data/fact.json
@@ -118,7 +118,7 @@ jobs:
           GITHUB_REPO: ${{ github.event.repository.name }}
         run: python manage.py process-answers --json-out src/data/answers.json
       - name: Upload answers.json artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: answers-json-artifact
           path: src/data/answers.json
@@ -178,7 +178,7 @@ jobs:
           TRIVIA_DB_SALT: ${{ secrets.TRIVIA_DB_SALT }}
         run: python manage.py export-db
       - name: Upload DB artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: db-artifact-latest
           path: src/data/trivia_database.db.gz
@@ -223,7 +223,7 @@ jobs:
           GITHUB_REPO: ${{ github.event.repository.name }}
         run: python manage.py update-readme
       - name: Upload README artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: readme-artifact
           path: README.md
