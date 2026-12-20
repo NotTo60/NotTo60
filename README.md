@@ -24,22 +24,22 @@ Azure office Terraform IaC.
 
 ---
 
-## 💡 Did You Know? • 19.12.2026
+## 💡 Did You Know? • 20.12.2026
 
-Surprising fact: Daffy Duck`s middle name is "Dumas"
+Here's something interesting: Half of all Americans live within 50 miles of their birthplace.
 
 ---
 
-## 🎯 Today's Trivia • 19.12.2026
+## 🎯 Today's Trivia • 20.12.2026
 
-**🔥 Extremes** · **Hard** · **Worth:** 3 points
+**🧬 Human Body** · **Easy** · **Worth:** 1 point
 
-**What is the hottest planet in our solar system?**
+**How many bones are in the adult human body?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Venus%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-19)** - Venus
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Mercury%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-19)** - Mercury
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Mars%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-19)** - Mars
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20206%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-20)** - 206
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20212%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-20)** - 212
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20198%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-20)** - 198
 
 📝 *Click a button above to submit your answer!*
 
