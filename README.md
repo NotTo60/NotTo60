@@ -24,22 +24,22 @@ Azure office Terraform IaC.
 
 ---
 
-## 💡 Did You Know? • 21.12.2026
+## 💡 Did You Know? • 22.12.2026
 
-Little known fact: US Dollar bills are made out of cotton and linen.
+Fun fact: The average child recognizes over 200 company logos by the time he enters first grade.
 
 ---
 
-## 🎯 Today's Trivia • 21.12.2026
+## 🎯 Today's Trivia • 22.12.2026
 
-**🎨 Art** · **Hard** · **Worth:** 3 points
+**💡 Inventions** · **Hard** · **Worth:** 3 points
 
-**Who painted the Mona Lisa?**
+**Who invented the telephone?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Leonardo%20da%20Vinci%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-21)** - Leonardo da Vinci
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Vincent%20van%20Gogh%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-21)** - Vincent van Gogh
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Pablo%20Picasso%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-21)** - Pablo Picasso
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Alexander%20Graham%20Bell%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-22)** - Alexander Graham Bell
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Thomas%20Edison%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-22)** - Thomas Edison
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Nikola%20Tesla%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-22)** - Nikola Tesla
 
 📝 *Click a button above to submit your answer!*
 
