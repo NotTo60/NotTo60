@@ -24,22 +24,22 @@ Azure office Terraform IaC.
 
 ---
 
-## 💡 Did You Know? • 23.12.2026
+## 💡 Did You Know? • 24.12.2026
 
-Here's something interesting: Banging your head against a wall uses 150 calories an hour.
+Here's something interesting: Babies are most likely to be born on Tuesdays.
 
 ---
 
-## 🎯 Today's Trivia • 23.12.2026
+## 🎯 Today's Trivia • 24.12.2026
 
-**💻 Technology** · **Hard** · **Worth:** 3 points
+**💻 Technology** · **Easy** · **Worth:** 1 point
 
 **What does 'HTTP' stand for?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20HyperText%20Transfer%20Protocol%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-23)** - HyperText Transfer Protocol
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20High%20Tech%20Transfer%20Protocol%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-23)** - High Tech Transfer Protocol
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Hyperlink%20Transfer%20Protocol%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-23)** - Hyperlink Transfer Protocol
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20HyperText%20Transfer%20Protocol%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-24)** - HyperText Transfer Protocol
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20High%20Tech%20Transfer%20Protocol%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-24)** - High Tech Transfer Protocol
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Hyperlink%20Transfer%20Protocol%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-24)** - Hyperlink Transfer Protocol
 
 📝 *Click a button above to submit your answer!*
 
