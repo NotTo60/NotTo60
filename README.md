@@ -24,22 +24,22 @@ Azure office Terraform IaC.
 
 ---
 
-## 💡 Did You Know? • 26.12.2026
+## 💡 Did You Know? • 27.12.2026
 
-Here's something interesting: A duck's quack doesn't echo, and no one knows why.
+Surprising fact: If you keep a goldfish in the dark room, it will eventually turn white.
 
 ---
 
-## 🎯 Today's Trivia • 26.12.2026
+## 🎯 Today's Trivia • 27.12.2026
 
-**🎨 Art** · **Medium** · **Worth:** 2 points
+**⚽ Sports** · **Medium** · **Worth:** 2 points
 
-**Who painted the Mona Lisa?**
+**Which country won the FIFA World Cup in 2018?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Leonardo%20da%20Vinci%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-26)** - Leonardo da Vinci
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Vincent%20van%20Gogh%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-26)** - Vincent van Gogh
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Pablo%20Picasso%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-26)** - Pablo Picasso
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20France%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-27)** - France
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Brazil%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-27)** - Brazil
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Germany%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-27)** - Germany
 
 📝 *Click a button above to submit your answer!*
 
