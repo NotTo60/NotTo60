@@ -24,22 +24,22 @@ Azure office Terraform IaC.
 
 ---
 
-## 💡 Did You Know? • 28.12.2026
+## 💡 Did You Know? • 29.12.2026
 
-Today's discovery: A man's beard grows fastest when he anticipates sex.
+Mind-blowing fact: In 1778, fashionable women of Paris never went out in blustery weather without a lightning rod attached to their hats.
 
 ---
 
-## 🎯 Today's Trivia • 28.12.2026
+## 🎯 Today's Trivia • 29.12.2026
 
-**⚽ Sports** · **Hard** · **Worth:** 3 points
+**📖 Literature** · **Easy** · **Worth:** 1 point
 
-**Which country won the FIFA World Cup in 2018?**
+**Who wrote 'Romeo and Juliet'?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20France%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-28)** - France
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Brazil%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-28)** - Brazil
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Germany%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-28)** - Germany
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20William%20Shakespeare%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-29)** - William Shakespeare
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Jane%20Austen%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-29)** - Jane Austen
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Charles%20Dickens%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-29)** - Charles Dickens
 
 📝 *Click a button above to submit your answer!*
 
