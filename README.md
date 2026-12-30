@@ -24,22 +24,22 @@ Azure office Terraform IaC.
 
 ---
 
-## 💡 Did You Know? • 29.12.2026
+## 💡 Did You Know? • 30.12.2026
 
-Mind-blowing fact: In 1778, fashionable women of Paris never went out in blustery weather without a lightning rod attached to their hats.
+Fun fact: Jim Henson first coined the word “Muppet”. It is a combination of “marionette” and “puppet.”
 
 ---
 
-## 🎯 Today's Trivia • 29.12.2026
+## 🎯 Today's Trivia • 30.12.2026
 
-**📖 Literature** · **Easy** · **Worth:** 1 point
+**🔬 Science** · **Medium** · **Worth:** 2 points
 
-**Who wrote 'Romeo and Juliet'?**
+**What is the chemical symbol for gold?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20William%20Shakespeare%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-29)** - William Shakespeare
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Jane%20Austen%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-29)** - Jane Austen
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Charles%20Dickens%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-29)** - Charles Dickens
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Au%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-30)** - Au
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Ag%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-30)** - Ag
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Fe%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-30)** - Fe
 
 📝 *Click a button above to submit your answer!*
 
