@@ -24,22 +24,22 @@ Azure office Terraform IaC.
 
 ---
 
-## 💡 Did You Know? • 31.12.2026
+## 💡 Did You Know? • 01.01.2027
 
-Incredible fact: Dreamt is the only English word that ends in the letters “MT”.
+Fascinating tidbit: To escape the grip of a crocodile`s jaws, push your thumbs into its eyeballs - it will let you go instantly.
 
 ---
 
-## 🎯 Today's Trivia • 31.12.2026
+## 🎯 Today's Trivia • 01.01.2027
 
-**🔥 Extremes** · **Medium** · **Worth:** 2 points
+**🔍 Discoveries** · **Easy** · **Worth:** 1 point
 
-**What is the hottest planet in our solar system?**
+**Who discovered penicillin?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Venus%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-31)** - Venus
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Mercury%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-31)** - Mercury
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Mars%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202026-12-31)** - Mars
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Alexander%20Fleming%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-01)** - Alexander Fleming
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Marie%20Curie%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-01)** - Marie Curie
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Louis%20Pasteur%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-01)** - Louis Pasteur
 
 📝 *Click a button above to submit your answer!*
 
