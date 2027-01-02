@@ -24,22 +24,22 @@ Azure office Terraform IaC.
 
 ---
 
-## 💡 Did You Know? • 01.01.2027
+## 💡 Did You Know? • 02.01.2027
 
-Fascinating tidbit: To escape the grip of a crocodile`s jaws, push your thumbs into its eyeballs - it will let you go instantly.
+Fascinating tidbit: Humans are the only primates that don`t have pigment in the palms of their hands.
 
 ---
 
-## 🎯 Today's Trivia • 01.01.2027
+## 🎯 Today's Trivia • 02.01.2027
 
-**🔍 Discoveries** · **Easy** · **Worth:** 1 point
+**🏆 Records** · **Hard** · **Worth:** 3 points
 
-**Who discovered penicillin?**
+**What is the fastest land animal?**
 
 **Options:**
-- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Alexander%20Fleming%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-01)** - Alexander Fleming
-- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Marie%20Curie%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-01)** - Marie Curie
-- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Louis%20Pasteur%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-01)** - Louis Pasteur
+- **[Answer A](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+A&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Cheetah%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-02)** - Cheetah
+- **[Answer B](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+B&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Lion%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-02)** - Lion
+- **[Answer C](https://github.com/NotTo60/NotTo60/issues/new?title=Trivia+Answer+C&body=%F0%9F%8E%AF%20Just%20click%20%27Submit%20new%20issue%27%20to%20submit%20your%20answer%21%20No%20need%20to%20change%20anything%20else%20-%20your%20choice%20is%20already%20in%20the%20title%21%20%F0%9F%9A%80%0A%0A%2A%2AAnswer%3A%2A%2A%20Pronghorn%0A%0A%2A%2ATrivia%20Date%3A%2A%2A%202027-01-02)** - Pronghorn
 
 📝 *Click a button above to submit your answer!*
 
